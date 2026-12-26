@@ -1,0 +1,51 @@
+2026-12-22T09:14:03.2670000Z ##[group]Runner Image
+2026-12-22T09:14:03.5200000Z Image: ubuntu-24.04
+2026-12-22T09:14:03.7870000Z Version: 20261214.1.0
+2026-12-22T09:14:03.9910000Z ##[endgroup]
+2026-12-22T09:14:04.3350000Z ##[group]Run actions/checkout@v4
+2026-12-22T09:14:04.4900000Z with:
+2026-12-22T09:14:04.8130000Z   repository: acme/storefront
+2026-12-22T09:14:05.0450000Z   fetch-depth: 1
+2026-12-22T09:14:05.2490000Z ##[endgroup]
+2026-12-22T09:14:05.6140000Z Syncing repository: acme/storefront
+2026-12-22T09:14:06.1190000Z HEAD is now at 4f2a9c1 Apply member discount before tax
+2026-12-22T09:14:06.4770000Z ##[group]Run actions/setup-node@v4
+2026-12-22T09:14:06.6320000Z with:
+2026-12-22T09:14:06.8780000Z   node-version: 22
+2026-12-22T09:14:07.0820000Z   cache: npm
+2026-12-22T09:14:07.2860000Z ##[endgroup]
+2026-12-22T09:14:07.7840000Z Found in cache @ /opt/hostedtoolcache/node/22.12.0/x64
+2026-12-22T09:14:08.0930000Z Cache restored successfully
+2026-12-22T09:14:08.3460000Z ##[group]Run npm ci
+2026-12-22T09:14:08.5850000Z [36;1mnpm ci[0m
+2026-12-22T09:14:08.8940000Z shell: /usr/bin/bash -e {0}
+2026-12-22T09:14:09.0980000Z ##[endgroup]
+2026-12-22T09:14:09.5750000Z added 812 packages, and audited 813 packages in 14s
+2026-12-22T09:14:09.8560000Z found 0 vulnerabilities
+2026-12-22T09:14:10.1790000Z ##[group]Run npm test -- --ci
+2026-12-22T09:14:10.3830000Z ##[endgroup]
+2026-12-22T09:14:10.6640000Z > storefront@3.4.0 test
+2026-12-22T09:14:10.8610000Z > jest --ci
+2026-12-22T09:14:11.3030000Z PASS src/cart/__tests__/cart.test.ts (4.112 s)
+2026-12-22T09:14:11.7100000Z PASS src/catalog/__tests__/search.test.ts
+2026-12-22T09:14:12.1310000Z FAIL src/checkout/__tests__/pricing.test.ts
+2026-12-22T09:14:12.5870000Z   ● pricing › applies member discount before tax
+2026-12-22T09:14:12.7070000Z 
+2026-12-22T09:14:13.2260000Z     expect(received).toBe(expected) // Object.is equality
+2026-12-22T09:14:13.3460000Z 
+2026-12-22T09:14:13.5920000Z     Expected: 89.1
+2026-12-22T09:14:13.8240000Z     Received: 90
+2026-12-22T09:14:13.9440000Z 
+2026-12-22T09:14:14.6100000Z       42 |     const total = priceOrder(cart, { member: true, taxRate: 0.1 });
+2026-12-22T09:14:14.8000000Z       43 |
+2026-12-22T09:14:15.2000000Z     > 44 |     expect(total).toBe(89.1);
+2026-12-22T09:14:15.5300000Z          |                   ^
+2026-12-22T09:14:15.7620000Z       45 |   });
+2026-12-22T09:14:15.8820000Z 
+2026-12-22T09:14:16.5200000Z       at Object.<anonymous> (src/checkout/__tests__/pricing.test.ts:44:19)
+2026-12-22T09:14:16.6400000Z 
+2026-12-22T09:14:17.0540000Z PASS src/account/__tests__/profile.test.ts
+2026-12-22T09:14:17.4680000Z Test Suites: 1 failed, 23 passed, 24 total
+2026-12-22T09:14:17.8960000Z Tests:       1 failed, 187 passed, 188 total
+2026-12-22T09:14:18.1630000Z Time:        19.842 s
+2026-12-22T09:14:18.5910000Z ##[error]Process completed with exit code 1.

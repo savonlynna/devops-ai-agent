@@ -1,0 +1,58 @@
+name: svlynna CI Triage
+description: Explain a failed GitHub Actions run (CI or code, root cause with log evidence, fix) as a PR comment, job summary and Slack message.
+author: svlynna
+branding:
+  icon: activity
+  color: yellow
+inputs:
+  command:
+    description: "run (triage a failed run) or digest (weekly reliability report)"
+    default: run
+  github-token:
+    description: Token with actions:read, and pull-requests:write to comment
+    default: ${{ github.token }}
+  anthropic-api-key:
+    description: Anthropic API key. Without it, offline rules are used.
+    required: false
+  model:
+    description: Claude model
+    default: claude-haiku-5-5
+  run-id:
+    description: Run to triage. Defaults to the workflow_run that triggered this workflow.
+    required: false
+  comment:
+    description: Post (or update) a comment on the pull request
+    default: "true"
+  slack-webhook:
+    description: Slack incoming webhook URL
+    required: false
+  auto-rerun:
+    description: Re-run failed jobs once when the failure is CI's fault and a re-run is likely to pass
+    default: "false"
+  flaky-label:
+    description: Label added to the PR when the failure is flaky
+    default: ""
+  days:
+    description: Days covered by the digest
+    default: "7"
+  publish:
+    description: "digest: keep one open issue updated with the report"
+    default: "false"
+  fail-on-error:
+    description: Fail this step if triage itself fails (it never fails by default)
+    default: "false"
+outputs:
+  category:
+    description: code_change, flaky_test, dependency, infrastructure, configuration, permissions_secrets, timeout or unknown
+  ci-caused:
+    description: "true when CI, not the code, is at fault"
+  headline:
+    description: One-line summary
+  report-path:
+    description: Path of the Markdown report
+runs:
+  using: docker
+  image: Dockerfile
+  env:
+    GITHUB_TOKEN: ${{ inputs.github-token }}
+    ANTHROPIC_API_KEY: ${{ inputs.anthropic-api-key }}

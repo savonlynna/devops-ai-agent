@@ -1,0 +1,39 @@
+2026-12-21T11:40:27.2670000Z ##[group]Runner Image
+2026-12-21T11:40:27.5200000Z Image: ubuntu-24.04
+2026-12-21T11:40:27.7870000Z Version: 20261214.1.0
+2026-12-21T11:40:27.9910000Z ##[endgroup]
+2026-12-21T11:40:28.3350000Z ##[group]Run actions/checkout@v4
+2026-12-21T11:40:28.4900000Z with:
+2026-12-21T11:40:28.8130000Z   repository: acme/storefront
+2026-12-21T11:40:29.0450000Z   fetch-depth: 1
+2026-12-21T11:40:29.2490000Z ##[endgroup]
+2026-12-21T11:40:29.6140000Z Syncing repository: acme/storefront
+2026-12-21T11:40:30.1190000Z HEAD is now at 4f2a9c1 Apply member discount before tax
+2026-12-21T11:40:30.4770000Z ##[group]Run actions/setup-node@v4
+2026-12-21T11:40:30.6320000Z with:
+2026-12-21T11:40:30.8780000Z   node-version: 22
+2026-12-21T11:40:31.0820000Z   cache: npm
+2026-12-21T11:40:31.2860000Z ##[endgroup]
+2026-12-21T11:40:31.7840000Z Found in cache @ /opt/hostedtoolcache/node/22.12.0/x64
+2026-12-21T11:40:32.0930000Z Cache restored successfully
+2026-12-21T11:40:32.3460000Z ##[group]Run npm ci
+2026-12-21T11:40:32.5850000Z [36;1mnpm ci[0m
+2026-12-21T11:40:32.8940000Z shell: /usr/bin/bash -e {0}
+2026-12-21T11:40:33.0980000Z ##[endgroup]
+2026-12-21T11:40:33.3790000Z npm error code ERESOLVE
+2026-12-21T11:40:33.7510000Z npm error ERESOLVE could not resolve
+2026-12-21T11:40:33.9340000Z npm error
+2026-12-21T11:40:34.3690000Z npm error While resolving: @acme/ui-kit@2.8.1
+2026-12-21T11:40:34.6920000Z npm error Found: react@19.0.0
+2026-12-21T11:40:35.0080000Z npm error node_modules/react
+2026-12-21T11:40:35.4710000Z npm error   react@"^19.0.0" from the root project
+2026-12-21T11:40:35.6540000Z npm error
+2026-12-21T11:40:36.0470000Z npm error Could not resolve dependency:
+2026-12-21T11:40:36.6220000Z npm error peer react@"^17.0.0 || ^18.0.0" from @acme/ui-kit@2.8.1
+2026-12-21T11:40:36.9870000Z npm error node_modules/@acme/ui-kit
+2026-12-21T11:40:37.4920000Z npm error   @acme/ui-kit@"^2.8.1" from the root project
+2026-12-21T11:40:37.6750000Z npm error
+2026-12-21T11:40:38.1870000Z npm error Fix the upstream dependency conflict, or retry
+2026-12-21T11:40:38.7060000Z npm error this command with --force or --legacy-peer-deps
+2026-12-21T11:40:39.6240000Z npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-21T11_40_41_118Z-debug-0.log
+2026-12-21T11:40:40.0520000Z ##[error]Process completed with exit code 1.

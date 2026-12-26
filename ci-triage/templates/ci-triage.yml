@@ -1,0 +1,27 @@
+# Copy to .github/workflows/ci-triage.yml. Triages every failed run of the
+# listed workflows, on pull requests and on the default branch.
+name: CI triage
+
+on:
+  workflow_run:
+    workflows: ["CI"]          # names of the workflows to watch
+    types: [completed]
+
+permissions:
+  actions: write          # read logs; write only for auto-rerun
+  contents: read
+  pull-requests: write    # comment on the PR
+  issues: write           # label flaky PRs
+
+jobs:
+  triage:
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: savonlynna/svlynna_devops-ai-agent/ci-triage@main
+        with:
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          slack-webhook: ${{ secrets.CI_TRIAGE_SLACK_WEBHOOK }}
+          flaky-label: "ci: flaky"
+          auto-rerun: "true"

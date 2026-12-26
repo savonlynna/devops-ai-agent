@@ -1,0 +1,31 @@
+2026-12-25T03:10:12.2670000Z ##[group]Runner Image
+2026-12-25T03:10:12.5200000Z Image: ubuntu-24.04
+2026-12-25T03:10:12.7870000Z Version: 20261214.1.0
+2026-12-25T03:10:12.9910000Z ##[endgroup]
+2026-12-25T03:10:13.3350000Z ##[group]Run actions/checkout@v4
+2026-12-25T03:10:13.4900000Z with:
+2026-12-25T03:10:13.8130000Z   repository: acme/storefront
+2026-12-25T03:10:14.0450000Z   fetch-depth: 1
+2026-12-25T03:10:14.2490000Z ##[endgroup]
+2026-12-25T03:10:14.6140000Z Syncing repository: acme/storefront
+2026-12-25T03:10:15.1190000Z HEAD is now at 4f2a9c1 Apply member discount before tax
+2026-12-25T03:10:15.4770000Z ##[group]Run actions/setup-node@v4
+2026-12-25T03:10:15.6320000Z with:
+2026-12-25T03:10:15.8780000Z   node-version: 22
+2026-12-25T03:10:16.0820000Z   cache: npm
+2026-12-25T03:10:16.2860000Z ##[endgroup]
+2026-12-25T03:10:16.7840000Z Found in cache @ /opt/hostedtoolcache/node/22.12.0/x64
+2026-12-25T03:10:17.0930000Z Cache restored successfully
+2026-12-25T03:10:17.3460000Z ##[group]Run npm ci
+2026-12-25T03:10:17.5850000Z [36;1mnpm ci[0m
+2026-12-25T03:10:17.8940000Z shell: /usr/bin/bash -e {0}
+2026-12-25T03:10:18.0980000Z ##[endgroup]
+2026-12-25T03:10:18.7220000Z npm warn retry will retry, error on last attempt: Error: read ECONNRESET
+2026-12-25T03:10:19.3460000Z npm warn retry will retry, error on last attempt: Error: read ECONNRESET
+2026-12-25T03:10:19.6410000Z npm error code ECONNRESET
+2026-12-25T03:10:19.9150000Z npm error syscall read
+2026-12-25T03:10:20.2170000Z npm error errno ECONNRESET
+2026-12-25T03:10:21.0300000Z npm error network request to https://registry.npmjs.org/@swc%2fcore failed, reason: read ECONNRESET
+2026-12-25T03:10:21.6260000Z npm error network This is a problem related to network connectivity.
+2026-12-25T03:10:22.3340000Z npm error network In most cases you are behind a proxy or have bad network settings.
+2026-12-25T03:10:22.7620000Z ##[error]Process completed with exit code 1.

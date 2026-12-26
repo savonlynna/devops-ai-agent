@@ -1,0 +1,15 @@
+svlynna CI Triage
+Copyright (c) 2026 svlynna
+
+This repository contains OpenSRE (https://github.com/Tracer-Cloud/opensre),
+Copyright Tracer Cloud and the OpenSRE contributors, licensed under the Apache
+License, Version 2.0 (see LICENSE), based on commit
+edca09fb8d37eccb134e8ebdbc65a46d36098410. The OpenSRE code is unchanged; its
+README is kept as OPENSRE.md and its CI workflows and Dependabot config,
+inactive, in .github/upstream-workflows/.
+
+Added by svlynna, also under Apache-2.0: ci-triage/, desktop-demo/,
+docs/sample-reports/, docs/svlynna-ci-triage-architecture.svg, screenshots/,
+README.md, NOTICE and the workflows in .github/workflows/.
+
+The OpenSRE name and logo belong to Tracer Cloud.

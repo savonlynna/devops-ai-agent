@@ -1,0 +1,88 @@
+name: Telemetry integrity
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/telemetry-integrity.yml
+      - tests/analytics/**
+      - infrastructure/analytics/**
+      - infrastructure/observability/**
+      - infrastructure/safety/secret_redaction.py
+      - surfaces/cli/telemetry.py
+      # Identity storage, signing, destination resolution and account state.
+      - config/account.py
+      - config/secrets/**
+      - config/version.py
+      - config/constants/account.py
+      - config/constants/analytics.py
+      - config/constants/billing.py
+      - config/constants/environment.py
+      - config/constants/organization.py
+      - config/constants/paths.py
+      - config/constants/runtime_metadata.py
+      - pyproject.toml
+      - uv.lock
+
+permissions:
+  contents: read
+
+concurrency:
+  group: telemetry-integrity-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  OPENSRE_CICD: "1"
+  OPENSRE_NO_TELEMETRY: "1"
+  OPENSRE_SENTRY_DISABLED: "1"
+  INTEGRITY_EVIDENCE_DIR: integrity-evidence
+
+jobs:
+  native:
+    name: Identity and login / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    env:
+      INTEGRITY_EXPECT_CONTAINER: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen --extra dev
+      - name: Exercise fresh processes, storage, auth transition, and delivery retry
+        run: uv run python -m pytest tests/analytics/test_integrity_environments.py --junitxml=integrity-evidence/results.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: telemetry-integrity-${{ matrix.os }}
+          path: integrity-evidence/
+
+  container:
+    name: Container runtime / persistent and fresh identity storage
+    runs-on: ubuntu-24.04
+    container: python:3.12-bookworm
+    timeout-minutes: 20
+    env:
+      INTEGRITY_EXPECT_CONTAINER: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --frozen --extra dev
+      - name: Exercise real Docker detection and persistent versus replaced storage
+        run: uv run python -m pytest tests/analytics/test_integrity_environments.py --junitxml=integrity-evidence/results.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: telemetry-integrity-container
+          path: integrity-evidence/

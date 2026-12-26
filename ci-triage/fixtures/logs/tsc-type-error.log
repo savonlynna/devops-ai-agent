@@ -1,0 +1,32 @@
+2026-12-25T10:31:50.2670000Z ##[group]Runner Image
+2026-12-25T10:31:50.5200000Z Image: ubuntu-24.04
+2026-12-25T10:31:50.7870000Z Version: 20261214.1.0
+2026-12-25T10:31:50.9910000Z ##[endgroup]
+2026-12-25T10:31:51.3350000Z ##[group]Run actions/checkout@v4
+2026-12-25T10:31:51.4900000Z with:
+2026-12-25T10:31:51.8130000Z   repository: acme/storefront
+2026-12-25T10:31:52.0450000Z   fetch-depth: 1
+2026-12-25T10:31:52.2490000Z ##[endgroup]
+2026-12-25T10:31:52.6140000Z Syncing repository: acme/storefront
+2026-12-25T10:31:53.1190000Z HEAD is now at 4f2a9c1 Apply member discount before tax
+2026-12-25T10:31:53.4770000Z ##[group]Run actions/setup-node@v4
+2026-12-25T10:31:53.6320000Z with:
+2026-12-25T10:31:53.8780000Z   node-version: 22
+2026-12-25T10:31:54.0820000Z   cache: npm
+2026-12-25T10:31:54.2860000Z ##[endgroup]
+2026-12-25T10:31:54.7840000Z Found in cache @ /opt/hostedtoolcache/node/22.12.0/x64
+2026-12-25T10:31:55.0930000Z Cache restored successfully
+2026-12-25T10:31:55.3460000Z ##[group]Run npm ci
+2026-12-25T10:31:55.5850000Z [36;1mnpm ci[0m
+2026-12-25T10:31:55.8940000Z shell: /usr/bin/bash -e {0}
+2026-12-25T10:31:56.0980000Z ##[endgroup]
+2026-12-25T10:31:56.3930000Z added 812 packages in 13s
+2026-12-25T10:31:56.7230000Z ##[group]Run npm run typecheck
+2026-12-25T10:31:56.9270000Z ##[endgroup]
+2026-12-25T10:31:57.2430000Z > storefront@3.4.0 typecheck
+2026-12-25T10:31:57.4610000Z > tsc --noEmit
+2026-12-25T10:31:57.6050000Z src/checkout/pricing.ts(31,22): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+2026-12-25T10:31:58.1030000Z   Type 'undefined' is not assignable to type 'string'.
+2026-12-25T10:31:58.9300000Z src/checkout/pricing.ts(58,5): error TS2322: Type 'number | null' is not assignable to type 'number'.
+2026-12-25T10:31:59.5540000Z Found 2 errors in the same file, starting at: src/checkout/pricing.ts:31
+2026-12-25T10:31:59.9820000Z ##[error]Process completed with exit code 2.

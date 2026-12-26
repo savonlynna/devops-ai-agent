@@ -1,0 +1,23 @@
+{
+  "name": "svlynna-ci-triage-desk-demo",
+  "productName": "svlynna CI Triage Desk Demo",
+  "version": "1.0.0",
+  "description": "Desktop demo: AI triage of failed CI/CD runs, by svlynna. Companion to OpenSRE.",
+  "main": "main.js",
+  "author": "svlynna",
+  "license": "Apache-2.0",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "start": "npm run sync && electron .",
+    "dist": "npm run sync && electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.svlynna.citriage.demo",
+    "files": ["main.js", "preload.js", "lib/**/*", "renderer/**/*", "assets/**/*", "package.json"],
+    "win": { "target": "portable", "icon": "assets/icon.png" },
+    "portable": { "artifactName": "svlynna-CI-Triage-Desk-Demo-${version}.exe" },
+    "directories": { "output": "dist" }
+  },
+  "dependencies": { "@anthropic-ai/sdk": "^1.25.0" },
+  "devDependencies": { "electron": "^45.8.2", "electron-builder": "^26.18.0" }
+}

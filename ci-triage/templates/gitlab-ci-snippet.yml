@@ -1,0 +1,11 @@
+# Outside GitHub: triage a saved log in any CI system (offline rules, or Claude with ANTHROPIC_API_KEY).
+# GitLab example: run after a failed job that saved its output to build.log as an artifact.
+ci-triage:
+  stage: .post
+  when: on_failure
+  image: ghcr.io/savonlynna/ci-triage:latest
+  script:
+    - node /app/bin/ci-triage.mjs log build.log --out triage
+  artifacts:
+    when: always
+    paths: [triage/]

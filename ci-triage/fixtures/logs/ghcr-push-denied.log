@@ -1,0 +1,23 @@
+2026-12-24T16:20:05.3440000Z ##[group]Run actions/checkout@v4
+2026-12-24T16:20:05.5480000Z ##[endgroup]
+2026-12-24T16:20:05.9130000Z ##[group]Run docker/login-action@v3
+2026-12-24T16:20:06.0680000Z with:
+2026-12-24T16:20:06.3210000Z   registry: ghcr.io
+2026-12-24T16:20:06.5810000Z   username: acme-bot
+2026-12-24T16:20:06.7850000Z ##[endgroup]
+2026-12-24T16:20:07.0660000Z Logging into ghcr.io...
+2026-12-24T16:20:07.2980000Z Login Succeeded!
+2026-12-24T16:20:07.6980000Z ##[group]Run docker/build-push-action@v6
+2026-12-24T16:20:07.8530000Z with:
+2026-12-24T16:20:08.0570000Z   push: true
+2026-12-24T16:20:08.4500000Z   tags: ghcr.io/acme/storefront:4f2a9c1
+2026-12-24T16:20:08.6540000Z ##[endgroup]
+2026-12-24T16:20:08.9280000Z #12 exporting to image
+2026-12-24T16:20:09.2580000Z #12 exporting layers 6.2s done
+2026-12-24T16:20:09.5040000Z #12 pushing layers
+2026-12-24T16:20:09.8580000Z #12 ERROR: failed to push ghcr.io/acme/storefront:4f2a9c1: unexpected status from POST request to https://ghcr.io/v2/acme/storefront/blobs/uploads/: 403 Forbidden
+2026-12-24T16:20:10.0200000Z ------
+2026-12-24T16:20:10.2940000Z  > exporting to image:
+2026-12-24T16:20:10.4560000Z ------
+2026-12-24T16:20:10.9010000Z ERROR: failed to solve: failed to push ghcr.io/acme/storefront:4f2a9c1: unexpected status from POST request to https://ghcr.io/v2/acme/storefront/blobs/uploads/: 403 Forbidden
+2026-12-24T16:20:11.5490000Z ##[error]buildx failed with: ERROR: failed to solve: failed to push ghcr.io/acme/storefront:4f2a9c1: unexpected status from POST request to https://ghcr.io/v2/acme/storefront/blobs/uploads/: 403 Forbidden

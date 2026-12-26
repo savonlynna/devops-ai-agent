@@ -1,0 +1,39 @@
+2026-12-24T07:55:40.2670000Z ##[group]Runner Image
+2026-12-24T07:55:40.5200000Z Image: ubuntu-24.04
+2026-12-24T07:55:40.7870000Z Version: 20261214.1.0
+2026-12-24T07:55:40.9910000Z ##[endgroup]
+2026-12-24T07:55:41.3350000Z ##[group]Run actions/checkout@v4
+2026-12-24T07:55:41.4900000Z with:
+2026-12-24T07:55:41.8130000Z   repository: acme/storefront
+2026-12-24T07:55:42.0450000Z   fetch-depth: 1
+2026-12-24T07:55:42.2490000Z ##[endgroup]
+2026-12-24T07:55:42.6140000Z Syncing repository: acme/storefront
+2026-12-24T07:55:43.1190000Z HEAD is now at 4f2a9c1 Apply member discount before tax
+2026-12-24T07:55:43.4770000Z ##[group]Run actions/setup-node@v4
+2026-12-24T07:55:43.6320000Z with:
+2026-12-24T07:55:43.8780000Z   node-version: 22
+2026-12-24T07:55:44.0820000Z   cache: npm
+2026-12-24T07:55:44.2860000Z ##[endgroup]
+2026-12-24T07:55:44.7840000Z Found in cache @ /opt/hostedtoolcache/node/22.12.0/x64
+2026-12-24T07:55:45.0930000Z Cache restored successfully
+2026-12-24T07:55:45.3460000Z ##[group]Run npm ci
+2026-12-24T07:55:45.5850000Z [36;1mnpm ci[0m
+2026-12-24T07:55:45.8940000Z shell: /usr/bin/bash -e {0}
+2026-12-24T07:55:46.0980000Z ##[endgroup]
+2026-12-24T07:55:46.4000000Z added 1412 packages in 31s
+2026-12-24T07:55:46.7020000Z ##[group]Run npm run build
+2026-12-24T07:55:46.9060000Z ##[endgroup]
+2026-12-24T07:55:47.1940000Z > storefront@3.4.0 build
+2026-12-24T07:55:47.5030000Z > webpack --mode production
+2026-12-24T07:55:47.9030000Z asset vendors.js 4.1 MiB [emitted] [big]
+2026-12-24T07:55:48.1770000Z <--- Last few GCs --->
+2026-12-24T07:55:48.2970000Z 
+2026-12-24T07:55:48.6370000Z [2210:0x6a1e2c0]   187354 ms: Mark-Compact 2033.9 (2083.6) -> 2030.1 (2084.4) MB, 1812.44 / 0.00 ms  (average mu = 0.112, current mu = 0.031) allocation failure
+2026-12-24T07:55:48.7570000Z 
+2026-12-24T07:55:49.0380000Z <--- JS stacktrace --->
+2026-12-24T07:55:49.1580000Z 
+2026-12-24T07:55:49.8450000Z FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory
+2026-12-24T07:55:50.2660000Z  1: 0xb8ced1 node::OOMErrorHandler() [node]
+2026-12-24T07:55:50.7290000Z  2: 0xf06b50 v8::Utils::ReportOOMFailure() [node]
+2026-12-24T07:55:50.9960000Z Aborted (core dumped)
+2026-12-24T07:55:51.4380000Z ##[error]Process completed with exit code 134.

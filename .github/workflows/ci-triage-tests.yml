@@ -1,0 +1,32 @@
+name: CI Triage tests
+
+on:
+  push:
+    paths: ["ci-triage/**", "desktop-demo/**", ".github/workflows/ci-triage-*.yml"]
+  pull_request:
+    paths: ["ci-triage/**", "desktop-demo/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ci-triage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - name: Sample reports are up to date
+        run: |
+          node fixtures/build-samples.mjs
+          git diff --exit-code -- ../docs/sample-reports
+      - name: Action container builds
+        run: docker build -t ci-triage .
