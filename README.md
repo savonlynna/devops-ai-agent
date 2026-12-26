@@ -105,7 +105,7 @@ jobs:
     if: github.event.workflow_run.conclusion == 'failure'
     runs-on: ubuntu-latest
     steps:
-      - uses: savonlynna/svlynna_devops-ai-agent/ci-triage@main
+      - uses: savonlynna/devops-ai-agent/ci-triage@main
         with:
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}   # optional
           slack-webhook: ${{ secrets.CI_TRIAGE_SLACK_WEBHOOK }} # optional

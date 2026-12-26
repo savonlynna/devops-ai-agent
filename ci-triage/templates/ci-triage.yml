@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: savonlynna/svlynna_devops-ai-agent/ci-triage@main
+      - uses: savonlynna/devops-ai-agent/ci-triage@main
         with:
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
           slack-webhook: ${{ secrets.CI_TRIAGE_SLACK_WEBHOOK }}

@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: savonlynna/svlynna_devops-ai-agent/ci-triage@main
+      - uses: savonlynna/devops-ai-agent/ci-triage@main
         with:
           command: digest
           days: "7"

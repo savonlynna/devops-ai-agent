@@ -26,8 +26,8 @@ DevOps · Build Automation · AI Automation · Process Improvement · Software D
 | 5 | `screenshots/7b-real-run-annotated-log.png` | A real public GitHub run, triaged |
 
 **Links**
-- Code: https://github.com/savonlynna/svlynna_devops-ai-agent
-- Windows demo: https://github.com/savonlynna/svlynna_devops-ai-agent/releases/latest
+- Code: https://github.com/savonlynna/devops-ai-agent
+- Windows demo: https://github.com/savonlynna/devops-ai-agent/releases/latest
 
 ## Case study
 
@@ -145,6 +145,6 @@ desktop demo are my additions, also under Apache-2.0.
 > I built CI Triage, a GitHub Action that explains every failed build on the
 > pull request: whether CI or the code is at fault, the log lines that prove
 > it, and the fix. It re-runs flaky failures once and reports weekly on what
-> unreliable CI costs. Try the offline Windows demo, with no account or key needed: https://github.com/savonlynna/svlynna_devops-ai-agent/releases/latest
-> (code: https://github.com/savonlynna/svlynna_devops-ai-agent). I can add the
+> unreliable CI costs. Try the offline Windows demo, with no account or key needed: https://github.com/savonlynna/devops-ai-agent/releases/latest
+> (code: https://github.com/savonlynna/devops-ai-agent). I can add the
 > same to your pipelines and tune it to your stack.
