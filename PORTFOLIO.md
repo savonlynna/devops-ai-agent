@@ -4,13 +4,10 @@ A portfolio build by svlynna. It is a working demo, not client work: the seven
 sample failures in the demo are synthetic, and the real runs it was tested on
 come from a public open-source repository.
 
-## Upwork portfolio entry (ready to paste)
+## Portfolio entry (ready to paste)
 
 **Project title**
 AI CI failure triage for GitHub Actions: root cause on every PR
-
-**Your role**
-Solo developer: triage engine, GitHub Action, AI design, desktop demo
 
 **Project description**
 I built a GitHub Action that explains every failed CI (automated build and test) run on the pull request. It says whether the build system or the code is at fault, across eight categories such as flaky test, network or a real bug, quotes the log lines that prove it and gives a fix and an owner. Each quote is checked against the real log, so it can't invent evidence. CI-caused failures can get one automatic re-run, and a Monday digest shows what unreliable CI cost the team. It works with or without an AI key. Portfolio demo with sample failures.
